@@ -1,0 +1,260 @@
+/*
+ * Work Cards – styles. Colours come from Obsidian's theme variables, so every
+ * card follows the light and dark theme (and custom themes) by itself.
+ */
+
+/* ---------- Card frame ---------- */
+.wc-card {
+	--wc-accent: var(--color-accent);
+	--wc-line: 1.6;
+	--wc-pad-x: var(--size-4-4, 16px);
+	position: relative;
+	margin: var(--size-4-1, 4px) 0 var(--size-4-3, 12px);
+	border: 1px solid color-mix(in srgb, var(--wc-accent) 22%, var(--background-modifier-border));
+	border-inline-start: 3px solid var(--wc-accent);
+	border-radius: var(--radius-m, 8px);
+	background: color-mix(in srgb, var(--wc-accent) 3%, var(--background-primary));
+	color: var(--text-normal);
+	overflow: hidden;
+	text-align: start;
+}
+
+/* ---------- Head: icon, title, kind, copy ---------- */
+.wc-head {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2, 8px);
+	min-height: 34px;
+	padding: 4px 6px 4px 12px;
+	background: color-mix(in srgb, var(--wc-accent) 8%, var(--background-primary));
+	border-bottom: 1px solid color-mix(in srgb, var(--wc-accent) 16%, var(--background-modifier-border));
+	font-family: var(--font-interface);
+	font-size: var(--font-ui-small, 13px);
+	line-height: 1.3;
+}
+.wc-icon {
+	display: inline-flex;
+	flex: none;
+	color: var(--wc-accent);
+}
+.wc-icon svg {
+	width: 16px;
+	height: 16px;
+	stroke-width: 2;
+}
+.wc-title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+.wc-kind {
+	flex: none;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--wc-accent) 14%, transparent);
+	color: color-mix(in srgb, var(--wc-accent) 70%, var(--text-normal));
+	font-size: var(--font-ui-smaller, 12px);
+	font-weight: 500;
+	white-space: nowrap;
+}
+.wc-card button.wc-copy {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: none;
+	border-radius: var(--radius-s, 4px);
+	background: transparent;
+	box-shadow: none;
+	color: var(--text-faint);
+	cursor: pointer;
+}
+.wc-card button.wc-copy svg {
+	width: 15px;
+	height: 15px;
+}
+.wc-card button.wc-copy:hover,
+.wc-card button.wc-copy:focus-visible {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+.wc-card button.wc-copy.is-done {
+	color: var(--color-green);
+}
+.wc-card button.wc-copy.is-failed {
+	color: var(--text-error);
+}
+
+/* ---------- Problems with the options ---------- */
+.wc-notice {
+	display: flex;
+	gap: 8px;
+	padding: 6px 12px;
+	background: color-mix(in srgb, var(--color-orange) 10%, var(--background-primary));
+	border-bottom: 1px solid color-mix(in srgb, var(--color-orange) 25%, var(--background-modifier-border));
+	color: var(--text-muted);
+	font-family: var(--font-interface);
+	font-size: var(--font-ui-smaller, 12px);
+	line-height: 1.4;
+}
+.wc-notice-icon {
+	display: inline-flex;
+	flex: none;
+	color: var(--color-orange);
+	padding-top: 1px;
+}
+.wc-notice-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+/* ---------- Text ---------- */
+.wc-body {
+	padding: 12px var(--wc-pad-x) 13px;
+	line-height: var(--wc-line);
+	font-family: var(--font-text);
+	tab-size: 4;
+}
+.wc-line {
+	min-height: calc(var(--wc-line) * 1em);
+	white-space: pre;
+}
+.wc-body.is-wrap .wc-line {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.wc-body.is-mono {
+	font-family: var(--font-monospace);
+	font-size: var(--code-size, 0.875em);
+	overflow-x: auto;
+}
+.wc-excerpt[data-kind="zitat"] .wc-body.is-text {
+	font-style: italic;
+}
+.wc-line mark {
+	padding: 0 2px;
+	border-radius: 3px;
+	background: color-mix(in srgb, var(--color-yellow) 38%, transparent);
+	color: inherit;
+}
+.wc-gap {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 2px 0;
+	color: var(--text-faint);
+	font-family: var(--font-interface);
+	font-size: var(--font-ui-smaller, 12px);
+	font-style: normal;
+	user-select: none;
+}
+.wc-gap::before,
+.wc-gap::after {
+	content: "";
+	flex: 1 1 auto;
+	border-top: 1px dashed color-mix(in srgb, var(--wc-accent) 35%, var(--background-modifier-border));
+}
+.wc-empty {
+	color: var(--text-faint);
+	font-style: italic;
+}
+
+/* Markdown format: Obsidian's own rendering, without outer margins. */
+.wc-body.is-markdown > :first-child,
+.wc-body.is-markdown > div:first-child > :first-child {
+	margin-top: 0;
+}
+.wc-body.is-markdown > :last-child,
+.wc-body.is-markdown > div:last-child > :last-child {
+	margin-bottom: 0;
+}
+
+/* ---------- Collapsed excerpts ---------- */
+.wc-body.is-collapsed {
+	max-height: calc(var(--wc-lines) * var(--wc-line) * 1em + 12px);
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent);
+	mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent);
+}
+.wc-card button.wc-more {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0;
+	padding: 5px var(--wc-pad-x);
+	border: none;
+	border-top: 1px solid color-mix(in srgb, var(--wc-accent) 12%, var(--background-modifier-border));
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: color-mix(in srgb, var(--wc-accent) 75%, var(--text-normal));
+	font-family: var(--font-interface);
+	font-size: var(--font-ui-smaller, 12px);
+	font-weight: 500;
+	text-align: start;
+	cursor: pointer;
+}
+.wc-card button.wc-more:hover {
+	background: color-mix(in srgb, var(--wc-accent) 7%, transparent);
+}
+
+/* ---------- Meta: author · source · date ---------- */
+.wc-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 7px;
+	padding: 6px var(--wc-pad-x) 7px;
+	border-top: 1px dashed color-mix(in srgb, var(--wc-accent) 20%, var(--background-modifier-border));
+	color: var(--text-muted);
+	font-family: var(--font-interface);
+	font-size: var(--font-ui-smaller, 12px);
+	line-height: 1.45;
+}
+.wc-meta::before {
+	content: "—";
+	color: var(--text-faint);
+}
+.wc-author {
+	font-weight: 600;
+	color: var(--text-normal);
+}
+.wc-sep {
+	color: var(--text-faint);
+}
+.wc-inline > p {
+	display: inline;
+	margin: 0;
+}
+.wc-meta a {
+	color: var(--link-color, var(--text-accent));
+}
+.wc-date {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* ---------- Errors ---------- */
+.wc-card.wc-failed {
+	padding: 8px 12px;
+	border-inline-start-color: var(--text-error);
+	color: var(--text-error);
+	font-family: var(--font-interface);
+	font-size: var(--font-ui-small, 13px);
+}
+
+/* ---------- Live Preview and phones ---------- */
+/* Room for Obsidian's "edit block" button in the top right corner. */
+.markdown-source-view.mod-cm6 .cm-embed-block .wc-head {
+	padding-inline-end: 34px;
+}
+.is-mobile .wc-card {
+	--wc-pad-x: 12px;
+}

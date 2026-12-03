@@ -1,0 +1,10 @@
+{
+  "id": "axlc-work-cards",
+  "name": "Work Cards",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Cards for work notes. First card: text excerpts (auszug code block) that wrap quoted or cut-out text with title, source and date.",
+  "author": "axelcypher",
+  "authorUrl": "https://github.com/axelcypher",
+  "isDesktopOnly": false
+}
