@@ -1,9 +1,9 @@
 {
   "id": "axlc-work-cards",
   "name": "Work Cards",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "minAppVersion": "1.4.0",
-  "description": "Cards for work notes: text excerpts, naming schemes, rules with status, colour swatches.",
+  "description": "Cards for work notes: text excerpts, naming schemes, rules with status, colour swatches, folder trees, template tiles.",
   "author": "axelcypher",
   "authorUrl": "https://github.com/axelcypher",
   "isDesktopOnly": false

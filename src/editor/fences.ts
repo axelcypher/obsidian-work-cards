@@ -114,3 +114,22 @@ export const CARD_TEMPLATES: Record<string, { text: string; cursorLine: number }
 	regel: { text: "```regel\ntitel: \nstatus: festgelegt\nseit: \nquelle: \n---\n\n```", cursorLine: 1 },
 	farben: { text: "```farben\ntitel: \n---\n#RRGGBB | Name | Verwendung\n```", cursorLine: 1 },
 };
+
+/** The Markdown list (consecutive `- …` lines, any depth) that contains the line, if any. */
+export function listAt(lines: string[], line: number): { start: number; end: number } | null {
+	const isItem = (l: string | undefined) => l !== undefined && /^\s*[-*+]\s+\S/.test(l);
+	if (!isItem(lines[line])) return null;
+	let start = line;
+	let end = line;
+	while (isItem(lines[start - 1])) start--;
+	while (isItem(lines[end + 1])) end++;
+	return { start, end };
+}
+
+/** A folder card made from a list (the tree parser reads list markers and folder emojis). */
+export function treeFromList(lines: string[], range: { start: number; end: number }): string[] {
+	return ["```ordner", "titel: ", "---", ...lines.slice(range.start, range.end + 1), "```"];
+}
+
+CARD_TEMPLATES.ordner = { text: "```ordner\ntitel: \nwurzel: \n---\nOrdner/\n  Unterordner/\n```", cursorLine: 1 };
+CARD_TEMPLATES.vorlagen = { text: "```vorlagen\ntitel: \n---\nVOR Name.dotx\ninhalt: \nstatus: \n```", cursorLine: 1 };

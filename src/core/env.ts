@@ -17,4 +17,8 @@ export interface RenderEnv {
 /** Per-block state that survives re-renders (settings changes). */
 export interface CardState {
 	expanded?: boolean;
+	/** Open/closed folders and similar toggles, by key. */
+	open?: Record<string, boolean>;
+	/** Active filters, by group (e.g. status → "fertig"). */
+	filter?: Record<string, string>;
 }
