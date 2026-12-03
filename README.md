@@ -519,10 +519,11 @@ Paragraphs are notes for whoever edits the file; the panel ignores them.
 - Links resolve like any link from the `_nav.md`. Links without a note are marked (“Links ohne Notiz”
   with the line number; a click opens the `_nav.md`).
 - Click opens (Ctrl/Cmd or middle click: new tab), hover previews, right click shows the file menu. The
-  open note is highlighted and its branch opened; with “Set folgt der Notiz” the panel switches to the
-  set of the note's folder. Filter field, open/close all, edit the `_nav.md`.
-- Ribbon icon and command “Doku-Navigation öffnen”; on the first start the panel opens once in the left
-  sidebar. Settings: **Doku-Navigation zeigen** (on), **Set folgt der Notiz** (on).
+  open note is highlighted and its branch opened; with “Set folgt der Notiz” a visible panel switches to
+  the tab of the set of the note's folder. Filter field, open/close all, edit the `_nav.md`.
+- One tab per set: every `_nav.md` gets its own panel in the left sidebar, with its `title` and `icon`.
+  Ribbon icon and command “Doku-Navigation öffnen” bring back missing tabs; on the first start the tabs
+  open once. Settings: **Doku-Navigation zeigen** (on), **Set folgt der Notiz** (on).
 
 **Shared with Homelab Views.** The module `src/nav/` is the same in
 [obsidian-homelab-views](https://github.com/axelcypher/obsidian-homelab-views) (more details in its
