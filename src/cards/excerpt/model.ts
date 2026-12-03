@@ -2,12 +2,17 @@
  * Text excerpt card (`auszug` / `excerpt` code block): quoted or cut-out text,
  * wrapped with an optional title, author, source and date.
  */
+import { CardColor, COLOR_NAMES, COLOR_VARS } from "../../core/colors";
 import { OptionReader, OptionSpec } from "../../core/options";
 import { parseHeader, splitSource, trimBlankLines } from "../../core/source";
+import { formatDate } from "../../core/text";
+
+export { formatDate };
 
 export type ExcerptFormat = "text" | "markdown" | "mono";
 export type ExcerptKind = "text" | "zitat" | "mail" | "chat" | "dokument" | "web" | "notiz" | "code" | "log";
-export type ExcerptColor = "accent" | "gray" | "blue" | "green" | "yellow" | "orange" | "red" | "purple" | "pink" | "cyan";
+export type ExcerptColor = CardColor;
+export { COLOR_VARS };
 
 export interface KindInfo {
 	label: string;
@@ -44,33 +49,6 @@ const FORMAT_NAMES: Record<string, ExcerptFormat> = {
 	text: "text", normal: "text", plain: "text",
 	markdown: "markdown", md: "markdown",
 	mono: "mono", monospace: "mono", code: "mono",
-};
-
-const COLOR_NAMES: Record<string, ExcerptColor> = {
-	akzent: "accent", accent: "accent",
-	grau: "gray", gray: "gray", grey: "gray",
-	blau: "blue", blue: "blue",
-	"grün": "green", gruen: "green", green: "green",
-	gelb: "yellow", yellow: "yellow",
-	orange: "orange",
-	rot: "red", red: "red",
-	lila: "purple", violett: "purple", purple: "purple",
-	pink: "pink", rosa: "pink",
-	cyan: "cyan", "türkis": "cyan", tuerkis: "cyan",
-};
-
-/** CSS colour of each accent, from Obsidian's theme variables (light and dark). */
-export const COLOR_VARS: Record<ExcerptColor, string> = {
-	accent: "var(--color-accent)",
-	gray: "var(--color-base-50)",
-	blue: "var(--color-blue)",
-	green: "var(--color-green)",
-	yellow: "var(--color-yellow)",
-	orange: "var(--color-orange)",
-	red: "var(--color-red)",
-	purple: "var(--color-purple)",
-	pink: "var(--color-pink)",
-	cyan: "var(--color-cyan)",
 };
 
 /** Options of the excerpt card; the first spelling is the documented (German) one. */
@@ -179,14 +157,6 @@ function toLine(line: string, marks: boolean): ExcerptLine {
 
 function plainLine(line: ExcerptLine): string {
 	return line.gap ? "[…]" : line.segments.map((s) => s.text).join("");
-}
-
-/** `2026-12-03` → `03.12.2026`, `2026-12-03 14:30` → `03.12.2026, 14:30`; anything else stays as written. */
-export function formatDate(value: string | undefined): string | undefined {
-	if (!value) return undefined;
-	const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}:\d{2}))?$/.exec(value);
-	if (!m) return value;
-	return `${m[3]}.${m[2]}.${m[1]}${m[4] ? `, ${m[4]}` : ""}`;
 }
 
 /** Host name of a URL for display, e.g. `example.org`. */

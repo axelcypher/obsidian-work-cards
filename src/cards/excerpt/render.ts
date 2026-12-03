@@ -1,4 +1,5 @@
 import { el, txt } from "../../core/dom";
+import { copyButton } from "../../core/ui";
 import type { CardState, RenderEnv } from "../../core/env";
 import { COLOR_VARS, Excerpt, KINDS, hostOf } from "./model";
 
@@ -82,28 +83,4 @@ export function renderExcerpt(container: HTMLElement, x: Excerpt, env: RenderEnv
 			el(meta, "span", { cls: "wc-date", text: o.date });
 		}
 	}
-}
-
-function copyButton(parent: HTMLElement, text: string, env: RenderEnv): void {
-	const b = el(parent, "button", { cls: "wc-copy clickable-icon", attr: { type: "button", "aria-label": "Text kopieren" }, title: "Text kopieren" });
-	env.icon(b, "copy");
-	let timer = 0;
-	b.addEventListener("click", (e) => {
-		e.preventDefault();
-		e.stopPropagation();
-		env.copy(text).then(
-			() => {
-				b.classList.add("is-done");
-				b.replaceChildren();
-				env.icon(b, "check");
-				window.clearTimeout(timer);
-				timer = window.setTimeout(() => {
-					b.classList.remove("is-done");
-					b.replaceChildren();
-					env.icon(b, "copy");
-				}, 1500);
-			},
-			() => b.classList.add("is-failed"),
-		);
-	});
 }
