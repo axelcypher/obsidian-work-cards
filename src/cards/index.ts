@@ -12,6 +12,12 @@ import { parseTree } from "./tree/model";
 import { renderTree } from "./tree/render";
 import { parseTemplates } from "./templates/model";
 import { renderTemplates } from "./templates/render";
+import { parseFlow } from "./flow/model";
+import { renderFlow } from "./flow/render";
+import { parsePage } from "./page/model";
+import { renderPage } from "./page/render";
+import { parseType } from "./type/model";
+import { renderType } from "./type/render";
 
 /** One card type: the code block names it answers to and how it renders. */
 export interface CardType {
@@ -78,5 +84,32 @@ export const templatesCard: CardType = {
 	},
 };
 
+export const flowCard: CardType = {
+	id: "flow",
+	name: "Ablauf",
+	blocks: ["ablauf", "flow"],
+	render(source, container, env, _state, settings) {
+		renderFlow(container, parseFlow(source, { copy: settings.copyButton }), env);
+	},
+};
+
+export const pageCard: CardType = {
+	id: "page",
+	name: "Seite",
+	blocks: ["seite", "page"],
+	render(source, container, env) {
+		renderPage(container, parsePage(source), env);
+	},
+};
+
+export const typeCard: CardType = {
+	id: "type",
+	name: "Schrift",
+	blocks: ["schrift", "type"],
+	render(source, container, env) {
+		renderType(container, parseType(source), env);
+	},
+};
+
 /** All cards of the plugin. New cards are added here. */
-export const CARDS: CardType[] = [excerptCard, schemaCard, ruleCard, colorsCard, treeCard, templatesCard];
+export const CARDS: CardType[] = [excerptCard, schemaCard, ruleCard, colorsCard, treeCard, templatesCard, flowCard, pageCard, typeCard];
