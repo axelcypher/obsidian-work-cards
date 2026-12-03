@@ -1,6 +1,6 @@
 {
   "name": "axlc-work-cards",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "private": true,
   "description": "Cards for work notes: text excerpts, naming schemes, rules with status, colour swatches, folder trees, template tiles; a docs navigation panel from _nav.md files.",
   "main": "main.js",
