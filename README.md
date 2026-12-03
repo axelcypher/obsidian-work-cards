@@ -15,6 +15,9 @@ All UI text is German.
 | [Farben](#farben) | `farben` / `colors` | colour swatches with name, hex/RGB value, usage, contrast |
 | [Ordner](#ordner) | `ordner` / `tree` | folder trees with comments, required/optional entries, right/wrong trees side by side |
 | [Vorlagen](#vorlagen) | `vorlagen` / `templates` | office templates as tiles or table: program, status light, app, storage place, successor |
+| [Ablauf](#ablauf) | `ablauf` / `flow` | workflows as numbered steps with decisions and notes, or a calculation like a written sum |
+| [Seite](#seite) | `seite` / `page` | a page drawn to scale: margins, texts on their baselines, logo, bars; two variants compared |
+| [Schrift](#schrift) | `schrift` / `type` | type specimen: one row per type level in true proportion, mm and pt; two variants compared |
 
 Existing code blocks are never changed automatically; commands turn one into a card on request.
 All cards share the same rules for options (see [When are lines options?](#when-are-lines-options)).
@@ -336,6 +339,152 @@ One section per template, separated by a blank line; first line = file name, the
 
 Command: **Vorlagen-Karte einfügen**.
 
+## Ablauf
+
+Two kinds (`typ`): **schritte** (default) and **rechenweg**.
+
+````markdown
+```ablauf
+titel: Rechnung mit Auftrag
+---
+Auftrag: Bauleistungsauftrag + Auftrags-LV
+Prüfung: Positionen abhaken
+  - Mengen gegen Aufmaß
+  - Preise gegen Auftrags-LV
+? Rechnung ohne Auftrag
+  ja: Prüfstempel direkt auf der Rechnung
+  nein: weiter
+Zahlungsfreigabe: Blatt je Freigabe in der Mappe des Gewerks
+! Freigabe immer kumuliert rechnen
+Prüfstempel: von Hand [zu bestätigen]
+```
+````
+
+Steps: `Title: text`, indented `- point`s, `? question` with indented `ja:` / `nein:` (`weiter`
+continues with the next step), `! note` (warning below the step), `[offen]` / `[zu bestätigen]`
+as badge. One line `A → B → C` is drawn as a chain; `richtung: waagerecht` draws the steps side by
+side.
+
+````markdown
+```ablauf
+typ: rechenweg
+beispiel: ja
+---
+  Netto-Forderung | 10.000,00
+− Nachlass = 1. Zwischensumme | 2 %
++ MwSt. 19 % = Brutto
+− bereits freigegeben = Zahlung | 1.000,00
+```
+````
+
+Calculation lines: `operator label [= result] | value | expected`. Operators `+ − × ÷`; a `%` in
+the value column or in the label applies to the running total. Results are rounded per step
+(`runden`, default 2); an expected value that differs is marked. Several calculations: parts
+separated by `===`, each with its own `titel`.
+
+| Option | English | Value |
+|---|---|---|
+| `titel` | `title` | head |
+| `typ` | `type` | `schritte` or `rechenweg` |
+| `richtung` | `direction` | `senkrecht` (default) or `waagerecht` |
+| `beispiel` | `example` | `ja`: badge “Beispiel” |
+| `runden` | `round` | decimals per step (rechenweg) |
+| `status` | `status` | `gültig`, `entwurf`, `zu bestätigen` |
+| `quelle`, `hinweis`, `seit` | `source`, `hint`, `since` | footer |
+| `farbe`, `kopieren` | `color`, `copy` | as for excerpts |
+
+Command: **Ablauf-Karte einfügen**.
+
+## Seite
+
+A page drawn to scale: paper, dashed type area with the margins measured at the edges, texts in
+their real size on a visible baseline, boxes (logo, address field), bars and helper lines. Point at
+an element (or tap it, or its row in the table) to see all its measures and measure lines to the
+page edges.
+
+````markdown
+```seite
+titel: Anlagenkopf Excel
+format: A4 hoch
+raender: 1,73 / 1,51 / 4,23 / 2,00
+einheit: cm
+ausschnitt: oben 0 bis 9
+---
+logo: Logo | rechts 1,50 | oben 1,10 | 7,79 × 1,32
+text: <PROJEKTCODE> | links 1,81 | grundlinie 2,97 | 48 pt fett grau
+text: <Bauvorhaben> | links 1,81 | grundlinie 4,75 | 12 pt fett
+balken: Leistungsphase | von 6,83 bis 7,70 | grau
+linie: oben 8,65 | erste Inhaltszeile
+```
+````
+
+| Element | Written | Drawn |
+|---|---|---|
+| `text:` | `content \| links\|rechts\|mitte [distance] \| grundlinie <d> (or unten <d>) \| <size> [fett] [grau] [kursiv]` | text at its baseline; without a distance at the margin |
+| `logo:` / `box:` | `name \| links\|rechts <d> \| oben\|unten <d> \| W × H` | labelled rectangle |
+| `balken:` | `name \| von <d> bis <d> \| colour` | bar across the type area |
+| `linie:` | `oben <d> [\| name]` | dashed helper line |
+
+Distances in `einheit` (`cm` default, or `mm`) from the page edge named; sizes as `48 pt`, `3 mm`
+or a bare number (pt).
+
+**Comparison:** two parts separated by `===`, each with its own `titel` and `raender` (and
+`format`). The second is drawn as an orange outline over the first; a table lists the difference
+per element in mm (font sizes in pt), orange above `toleranz`.
+
+| Option | English | Value |
+|---|---|---|
+| `titel` | `title` | head (also per part) |
+| `format` | `format` | `A4 hoch` (default), `A3 quer`, `21 × 29,7` (also per part) |
+| `raender` | `margins` | `left / right / top / bottom`, `sides / top-bottom` or one value (also per part) |
+| `einheit` | `unit` | `cm` (default) or `mm` |
+| `ausschnitt` | `crop` | `oben 0 bis 9`: only this height of the page, larger |
+| `toleranz` | `tolerance` | comparison: differences above this are orange (default `1 mm`) |
+| `schrift` | `font` | font family of the texts (default Arial, with a note if not installed) |
+| `status` | `status` | `gültig` (default), `entwurf`, `gemessen` (“gemessen, nicht festgelegt”) |
+| `quelle`, `hinweis`, `seit` | `source`, `hint`, `since` | footer |
+| `farbe` | `color` | as for excerpts |
+
+Command: **Seiten-Karte einfügen**.
+
+## Schrift
+
+Type specimen: one row per type level, the sample in the given font, all sizes in their true
+proportion (or `anzeige: original` for real size on screen), with mm and pt.
+
+````markdown
+```schrift
+titel: Schriftgrößen in Plänen
+schrift: Arial
+massstab: 1:100
+---
+Große Texte (z. B. Straßennamen im Lageplan) | 5 mm | | Petrikirchhof
+Plantitel | 3 mm | fett | Grundriss EG
+Standard | 2 mm | | Wohnen
+Sehr kleine Texte (z. B. Hausnummern) | 1,3 mm | | 10
+```
+````
+
+Line: `use | size | style | sample`. Size `5 mm`, `11 pt` or `11` (pt); style `fett`, `halbfett`,
+`kursiv`, `grau` (combinable) or empty; an empty sample shows the use as sample. `massstab` adds the
+height in the model (2 mm at 1:100 = 20 cm). If the font is not installed, a stand-in with the same
+widths is used (Liberation Sans for Arial and so on) and the card says so.
+
+**Comparison:** two parts separated by `===` (e.g. `titel: Word` and `titel: Excel`): both samples
+per level side by side, levels with a different size or style marked orange with the difference.
+
+| Option | English | Value |
+|---|---|---|
+| `titel` | `title` | head (also per part) |
+| `schrift` | `font` | font family (default Arial; also per part) |
+| `massstab` | `scale` | `1:100`: model height per level |
+| `anzeige` | `view` | `proportional` (default) or `original` |
+| `status` | `status` | `gültig` (default), `entwurf`, `gemessen` |
+| `quelle`, `hinweis`, `seit` | `source`, `hint`, `since` | footer |
+| `farbe` | `color` | as for excerpts |
+
+Command: **Schrift-Karte einfügen**.
+
 ## Installation
 
 Through the [Revamp Manager](https://github.com/axelcypher/obsidian-revamp-manager): the repo is public
@@ -364,7 +513,7 @@ Layout:
 | `src/main.ts` | plugin: registers every card's code blocks, commands, context menu |
 | `src/cards/index.ts` | card registry (`CARDS`) |
 | `src/cards/<card>/` | one folder per card: `model.ts` (parser, no Obsidian), `render.ts` (DOM) |
-| `src/core/` | option lines and parts (`source.ts`), option reader, statuses, colours, shared UI parts (`ui.ts`), DOM helpers, render environment |
+| `src/core/` | option lines and parts (`source.ts`), option reader, statuses, colours, lengths and paper sizes (`units.ts`), fonts with stand-ins (`fonts.ts`), shared UI parts (`ui.ts`), DOM helpers, render environment |
 | `src/editor/fences.ts` | finding and rewriting fenced blocks (pure, tested) |
 | `styles.css` | all styles; colours only from Obsidian theme variables |
 

@@ -21,6 +21,7 @@ const ICON_FALLBACK: Record<string, string> = {
 	"git-branch": "git-fork",
 	"list-ordered": "list",
 	"layout-template": "layout",
+	scaling: "maximize-2",
 };
 
 export default class WorkCardsPlugin extends Plugin {
@@ -105,6 +106,9 @@ export default class WorkCardsPlugin extends Plugin {
 			},
 		});
 		this.addCommand({ id: "insert-templates", name: "Vorlagen-Karte einfügen", icon: "layout-template", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.vorlagen) });
+		this.addCommand({ id: "insert-flow", name: "Ablauf-Karte einfügen", icon: "list-ordered", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.ablauf) });
+		this.addCommand({ id: "insert-page", name: "Seiten-Karte einfügen", icon: "ruler", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.seite) });
+		this.addCommand({ id: "insert-type", name: "Schrift-Karte einfügen", icon: "type", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.schrift) });
 
 		this.registerEvent(
 			this.app.workspace.on("editor-menu", (menu: Menu, editor: Editor) => {

@@ -133,3 +133,9 @@ export function treeFromList(lines: string[], range: { start: number; end: numbe
 
 CARD_TEMPLATES.ordner = { text: "```ordner\ntitel: \nwurzel: \n---\nOrdner/\n  Unterordner/\n```", cursorLine: 1 };
 CARD_TEMPLATES.vorlagen = { text: "```vorlagen\ntitel: \n---\nVOR Name.dotx\ninhalt: \nstatus: \n```", cursorLine: 1 };
+CARD_TEMPLATES.ablauf = { text: "```ablauf\ntitel: \n---\nSchritt: Beschreibung\nSchritt: Beschreibung\n```", cursorLine: 1 };
+CARD_TEMPLATES.seite = {
+	text: "```seite\ntitel: \nformat: A4 hoch\nraender: 2,5 / 2,5 / 3 / 2\neinheit: cm\n---\ntext: <PROJEKTCODE> | links | grundlinie 3 | 48 pt fett\n```",
+	cursorLine: 1,
+};
+CARD_TEMPLATES.schrift = { text: "```schrift\ntitel: \nschrift: Arial\n---\nVerwendung | 2 mm | | Beispieltext\n```", cursorLine: 1 };

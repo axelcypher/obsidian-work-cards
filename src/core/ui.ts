@@ -6,6 +6,7 @@
 import { CardColor, COLOR_VARS } from "./colors";
 import { el, txt } from "./dom";
 import type { RenderEnv } from "./env";
+import { resolveFont } from "./fonts";
 import { STATUS, StatusId } from "./status";
 
 /** The outer card element with its accent colour. */
@@ -154,4 +155,15 @@ export function linkedHighlight(card: HTMLElement): void {
 export function wikiTarget(md: string): string | null {
 	const m = /\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/.exec(md);
 	return m ? m[1].trim() : null;
+}
+
+/** Note when the card's font is not installed on this device (shown with a stand-in). */
+export function fontNote(card: HTMLElement, env: RenderEnv, family: string): void {
+	const r = resolveFont(family, card.ownerDocument);
+	if (!r.missing) return;
+	const n = el(card, "div", "wc-font-note");
+	env.icon(el(n, "span", { cls: "wc-font-note-icon", attr: { "aria-hidden": "true" } }), "info");
+	el(n, "span", {
+		text: `${family} ist auf diesem Gerät nicht installiert, angezeigt ${r.shown ? `in ${r.shown} (gleiche Zeichenbreiten)` : "in einer Ersatzschrift (Breiten weichen ab)"}.`,
+	});
 }
