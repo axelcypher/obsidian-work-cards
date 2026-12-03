@@ -430,7 +430,8 @@ or a bare number (pt).
 
 **Comparison:** two parts separated by `===`, each with its own `titel` and `raender` (and
 `format`). The second is drawn as an orange outline over the first; a table lists the difference
-per element in mm (font sizes in pt), orange above `toleranz`.
+per element in mm (font sizes in pt), orange above `toleranz`. `vergleich: ja` may be written
+above but is not needed.
 
 | Option | English | Value |
 |---|---|---|
@@ -471,7 +472,8 @@ height in the model (2 mm at 1:100 = 20 cm). If the font is not installed, a sta
 widths is used (Liberation Sans for Arial and so on) and the card says so.
 
 **Comparison:** two parts separated by `===` (e.g. `titel: Word` and `titel: Excel`): both samples
-per level side by side, levels with a different size or style marked orange with the difference.
+per level side by side, levels with a different size or style marked orange with the difference
+(`vergleich: ja` may be written above but is not needed).
 
 | Option | English | Value |
 |---|---|---|

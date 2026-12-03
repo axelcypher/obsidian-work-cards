@@ -104,6 +104,8 @@ export const PAGE_OPTIONS: OptionSpec = {
 	hint: ["hinweis", "hint", "note"],
 	since: ["seit", "since"],
 	color: ["farbe", "color", "colour"],
+	/** Accepted for readability: two parts (`===`) are always compared. */
+	compare: ["vergleich", "compare"],
 	font: ["schrift", "font", "schriftart"],
 };
 const PART_SPEC: OptionSpec = { title: PAGE_OPTIONS.title, format: PAGE_OPTIONS.format, margins: PAGE_OPTIONS.margins };
