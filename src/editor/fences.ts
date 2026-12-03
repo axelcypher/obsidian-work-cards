@@ -85,3 +85,32 @@ export function convertedOpening(f: Fence, block: string): string[] {
 	if (TEXT_LANGS.includes(lang)) return [opening];
 	return [opening, `${f.indent}art: code`, `${f.indent}---`];
 }
+
+/** A line with at least one `<placeholder>`. */
+const PATTERN_LINE = /<[^<>]+>/;
+
+/**
+ * An empty schema card. A selected line with `<…>` becomes the pattern, further
+ * selected lines become examples.
+ */
+export function schemaTemplate(selection = ""): { text: string; cursorLine: number } {
+	const lines = selection.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+	const pattern = lines.find((l) => PATTERN_LINE.test(l)) ?? "";
+	const examples = lines.filter((l) => l !== pattern);
+	const body = [`titel: `, `muster: ${pattern}`, ...(examples.length ? examples.map((e) => `beispiel: ${e}`) : ["beispiel: "]), "---", ""];
+	return { text: ["```schema", ...body, "```"].join("\n"), cursorLine: pattern ? body.length : 2 };
+}
+
+/** The lines of a schema card made from the code block `f` (first line with `<…>` = pattern, the rest = examples). */
+export function schemaFromFence(lines: string[], f: Fence): string[] {
+	const inner = lines.slice(f.start + 1, f.end).map((l) => l.trim()).filter(Boolean);
+	const pattern = inner.find((l) => PATTERN_LINE.test(l)) ?? "";
+	const examples = inner.filter((l) => l !== pattern);
+	return [`${f.indent}${f.marker}schema`, `muster: ${pattern}`, ...examples.map((e) => `beispiel: ${e}`), "---", "", `${f.indent}${f.marker}`];
+}
+
+/** Empty blocks for the insert commands of the other cards; the cursor goes to `cursorLine`. */
+export const CARD_TEMPLATES: Record<string, { text: string; cursorLine: number }> = {
+	regel: { text: "```regel\ntitel: \nstatus: festgelegt\nseit: \nquelle: \n---\n\n```", cursorLine: 1 },
+	farben: { text: "```farben\ntitel: \n---\n#RRGGBB | Name | Verwendung\n```", cursorLine: 1 },
+};

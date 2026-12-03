@@ -87,3 +87,48 @@ export function trimBlankLines(text: string): string {
 	while (b > a && !lines[b - 1].trim()) b--;
 	return lines.slice(a, b).join("\n");
 }
+
+/** A line `===` separates several parts of one block (trees, calculations, variants side by side). */
+const PART_SEP = /^\s*={3,}\s*$/;
+
+export interface BlockPart {
+	/** Own option lines of the part, or null. */
+	header: string | null;
+	body: string;
+}
+
+export interface SplitBlock {
+	/** Option lines of the whole card (the first header), or null. */
+	header: string | null;
+	explicit: boolean;
+	parts: BlockPart[];
+}
+
+/**
+ * Splits a block that may hold several parts separated by `===`:
+ *
+ * - The first option block belongs to the card.
+ * - Each part may start with its own option block (`status: falsch` / `---`).
+ *   In the first part it follows the card's options; with a single part
+ *   there is usually only one option block, which then serves both.
+ */
+export function splitBlock(source: string, isCardKey: (key: string) => boolean, isPartKey: (key: string) => boolean): SplitBlock {
+	const lines = source.split(/\r?\n/);
+	const chunks: string[][] = [[]];
+	let fence: string | null = null;
+	for (const l of lines) {
+		// `===` inside an inner fenced block is text.
+		const f = /^\s*(`{3,}|~{3,})/.exec(l);
+		if (f) fence = fence === null ? f[1] : l.trim().startsWith(fence) ? null : fence;
+		if (fence === null && PART_SEP.test(l)) chunks.push([]);
+		else chunks[chunks.length - 1].push(l);
+	}
+	const first = splitSource(chunks[0].join("\n"), isCardKey);
+	const parts: BlockPart[] = [];
+	chunks.forEach((c, i) => {
+		const text = i === 0 ? first.body : c.join("\n");
+		const own = splitSource(text, isPartKey);
+		parts.push(own.header !== null ? { header: own.header, body: own.body } : { header: null, body: text });
+	});
+	return { header: first.header, explicit: first.explicit, parts };
+}

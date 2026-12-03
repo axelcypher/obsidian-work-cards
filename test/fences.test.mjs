@@ -36,3 +36,14 @@ test("the template's empty options are harmless", () => {
 	assert.equal(x.body, "Text");
 	assert.equal(t.text.split("\n")[t.cursorLine], "");
 });
+
+test("schema template and conversion take the line with <…> as pattern", async () => {
+	const { schemaTemplate, schemaFromFence, parseSchema } = await import("../build/test/core.mjs");
+	const t = schemaTemplate("<PRJCODE> <DATUM> <NAME>\nHSA 261203 Lageplan");
+	assert.match(t.text, /muster: <PRJCODE> <DATUM> <NAME>\nbeispiel: HSA 261203 Lageplan/);
+	const lines = ["```", "<PRJCODE> <DATUM> <NAME>", "HSA 261203 Lageplan", "```"];
+	const out = schemaFromFence(lines, findFences(lines)[0]);
+	assert.deepEqual(out, ["```schema", "muster: <PRJCODE> <DATUM> <NAME>", "beispiel: HSA 261203 Lageplan", "---", "", "```"]);
+	const x = parseSchema(out.slice(1, -1).join("\n"), { copy: true });
+	assert.equal(x.examples[0].pieces.length > 0, true);
+});

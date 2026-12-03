@@ -7,10 +7,15 @@ Cards for work notes, written as code blocks. The sister plugin of
 [Homelab Views](https://github.com/axelcypher/obsidian-homelab-views), but for work, not the homelab.
 All UI text is German.
 
-First card: **Textauszug** (text excerpt). Use it instead of a plain ```` ``` ```` block whenever you
-paste quoted or cut-out text (an e-mail, a passage from a document, a chat, a log) and want it
-wrapped up nicely with title, author, source and date. Existing code blocks are never changed
-automatically; a command turns one into an excerpt on request.
+| Card | Block | For |
+|---|---|---|
+| [Textauszug](#textauszug) | `auszug` / `excerpt` | quoted or cut-out text (e-mail, document passage, chat, log) with title, author, source, date |
+| [Schema](#schema) | `schema` / `naming` | naming schemes such as `<PRJCODE> [BAUA] <PLANNR> <DATUM> <PLANNAME>`: fields, legend, coloured examples |
+| [Regel](#regel) | `regel` / `rule` | one decision of a style guide with status, date, source, open points, right/wrong pair |
+| [Farben](#farben) | `farben` / `colors` | colour swatches with name, hex/RGB value, usage, contrast |
+
+Existing code blocks are never changed automatically; commands turn one into a card on request.
+All cards share the same rules for options (see [When are lines options?](#when-are-lines-options)).
 
 ![Text excerpts in light and dark](docs/preview.png)
 
@@ -110,6 +115,136 @@ Both are in the editor's context menu, too (“Als Textauszug einpacken” with 
 | Lange Auszüge kürzen ab | 0 (never) | per block: `zeilen` |
 | Name beim Einfügen | `auszug` | block name the insert command writes; both names are always read |
 
+## Schema
+
+Draws a naming scheme as fields: placeholders in their own colour, fixed text neutral, optional
+parts dashed. Examples are split against the pattern and every part is underlined in the colour of
+its element; hovering a field, an example part or a legend row highlights the element everywhere.
+
+````markdown
+```schema
+titel: Planblätter (PDF-Ausgabe)
+muster: <PRJCODE> [BAUA] <PLANNR> <DATUM> <PLANNAME>
+beispiel: HSA BAUA GP-01 261203 Lageplan
+beispiel: HSA EP-03 261120 Grundriss EG
+endung: .pdf
+---
+PRJCODE: Projektcode, 3–4 Zeichen | [A-Z0-9]{3,4} | HSA
+BAUA: nur bei eingereichten Plänen
+PLANNR: Phase und Blattnummer | (BP|EP|GP|AP)-\d{2} | GP-01
+DATUM: Erstellungsdatum JJMMTT | \d{6} | 261203
+PLANNAME: Layoutname, Klartext | .+ | Lageplan
+```
+````
+
+Pattern (`muster`):
+
+| Written | Meaning |
+|---|---|
+| `<NAME>` | placeholder, required |
+| `[<NAME>]` | placeholder, optional |
+| `TEXT` | fixed text, required (case matters) |
+| `[TEXT]` | fixed text, optional, e.g. `[BAUA]` |
+| `{A\|B\|C}` or `{NAME: A\|B\|C}` | choice of fixed values; an unnamed choice takes the name of the line that explains its values |
+| space, `_`, `-`, `.` | separators; spaces are drawn as `␣` (`trenner: aus` hides them) |
+| `<A><B>` | placeholders without separator form one connected group |
+
+Lines under `---`, one per element: `NAME: Beschreibung | Prüfmuster | Beispielwert`. Only the
+description is required; the check pattern is a regular expression (a `|` inside it needs no
+escaping, the columns are separated by ` | ` with spaces). For a choice write the values instead:
+`CODE: R = Rechnung; AB = Abschlagsrechnung; SR = Schlussrechnung`. Elements without a line are
+drawn anyway (“keine Beschreibung”).
+
+Splitting the examples: left to right, fixed text must match exactly, placeholders with a check
+pattern are recognised by it (that also decides whether an optional one is there), the last
+placeholder takes the rest including spaces. A value like `GP-01` is not split at `-` when the check
+pattern covers it. An example that does not fit is shown with “passt nicht zum Muster ab ‚…‘”.
+
+| Option | English | Value |
+|---|---|---|
+| `titel` | `title` | head |
+| `muster` | `pattern` | the scheme (required) |
+| `beispiel` | `example` | an example, may repeat |
+| `endung` | `extension` | e.g. `.pdf`, grey after pattern and examples |
+| `status` | `status` | `gültig` (default), `veraltet` (dimmed, struck through, “nicht mehr verwenden”), `entwurf` |
+| `ersetzt` | `replaces` | previous pattern, shown as “statt bisher: …” |
+| `seit` | `since` | `2026-12-03` → `03.12.2026` |
+| `quelle` | `source` | Markdown |
+| `hinweis` | `hint` | short note under the legend |
+| `trenner` | `separators` | `zeigen` (default) / `aus` |
+| `farbe` | `color` | as for excerpts |
+| `kopieren` | `copy` | copy button for the pattern text |
+
+Commands: **Schema-Karte einfügen** (a selected line with `<…>` becomes the pattern, further
+selected lines examples) and **Codeblock unter dem Cursor in Schema-Karte umwandeln**.
+
+## Regel
+
+One rule with a status badge (colour, icon and text), date, source, open points and an optional
+right/wrong pair.
+
+````markdown
+```regel
+titel: Alles Eingereichte bekommt BAUA
+status: festgelegt
+seit: 2026-12-03
+quelle: [[Protokoll]] 2026-12-03 10:50
+offen: Abstimmung mit den Kollegen
+richtig: H14 BAUA 261103 Anlage Abweichungsantrag
+falsch: H14 GP 261103 Anlage Abweichungsantrag
+---
+Alles, was eingereicht wird, erhält im Dateinamen einheitlich `BAUA`, nicht `GP`.
+```
+````
+
+| Option | English | Value |
+|---|---|---|
+| `titel` | `title` | head |
+| `status` | `status` | `festgelegt` (green, default), `offen` (yellow, “Klärung nötig”), `zu prüfen` (orange), `erhoben` (blue, “aus dem Bestand erhoben, zu bestätigen”), `empfehlung` (purple), `veraltet` (grey, struck through) |
+| `seit` | `since` | date |
+| `quelle` | `source` | Markdown |
+| `offen` | `open` | open point, may repeat |
+| `richtig` / `falsch` | `right` / `wrong` | example pair, may repeat; two columns ✓ / ✗ |
+| `format` | `format` | `mono` (default for the pair) or `text` (sentences) |
+| `ersetzt` | `replaces` | previous rule |
+| `bezug` | `refs` | further places (wikilinks), may repeat |
+| `ansicht` | `view` | `karte` (default) or `zeile`: one line (badge, title, date), click opens it |
+| `farbe` | `color` | default: colour of the status |
+| `kopieren` | `copy` | copy button (title and text) |
+
+The text under `---` is Markdown. Command: **Regel-Karte einfügen**.
+
+## Farben
+
+Colour swatches: a large colour area, name, hex and RGB value, usage. Clicking a value copies it
+(Shift+click on the hex value copies RGB).
+
+````markdown
+```farben
+titel: Graustufen Vorlagen
+kontrast: ja
+---
+#767171 | Projektcode Word | Kopfzeile, 48 pt fett
+A6A6A6 | Projektcode Excel | Kopfzeile der Excel-Vorlagen
+#767171 ≈ A6A6A6 | Projektcode grau | two places, two values → “uneinheitlich”
+```
+````
+
+One line per colour: `Wert | Name | Verwendung` (only the value is required). Values: `#RRGGBB`,
+`RRGGBB` (as written in Excel), `#RGB`, `rgb(…)`. `A ≈ B` shows two values for the same purpose.
+
+| Option | English | Value |
+|---|---|---|
+| `titel` | `title` | head |
+| `spalten` | `columns` | `auto` (default) or a number |
+| `ansicht` | `view` | `kacheln` (default) or `liste` |
+| `kontrast` | `contrast` | `ja`: contrast ratio against white (W) and black (S) on the swatch |
+| `status` | `status` | `gültig`, `entwurf`, `veraltet` |
+| `quelle`, `hinweis`, `seit` | `source`, `hint`, `since` | footer |
+| `kopieren` | `copy` | copy button for all values as text |
+
+Command: **Farben-Karte einfügen**.
+
 ## Installation
 
 Through the [Revamp Manager](https://github.com/axelcypher/obsidian-revamp-manager): the repo is public
@@ -137,8 +272,8 @@ Layout:
 |---|---|
 | `src/main.ts` | plugin: registers every card's code blocks, commands, context menu |
 | `src/cards/index.ts` | card registry (`CARDS`) |
-| `src/cards/excerpt/` | Textauszug: `model.ts` (parser, no Obsidian), `render.ts` (DOM) |
-| `src/core/` | option lines, option reader, DOM helpers, render environment |
+| `src/cards/<card>/` | one folder per card: `model.ts` (parser, no Obsidian), `render.ts` (DOM) |
+| `src/core/` | option lines and parts (`source.ts`), option reader, statuses, colours, shared UI parts (`ui.ts`), DOM helpers, render environment |
 | `src/editor/fences.ts` | finding and rewriting fenced blocks (pure, tested) |
 | `styles.css` | all styles; colours only from Obsidian theme variables |
 

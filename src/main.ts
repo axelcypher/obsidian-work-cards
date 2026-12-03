@@ -3,7 +3,7 @@ import { CARDS, CardType } from "./cards";
 import { clear, el } from "./core/dom";
 import type { CardState, RenderEnv } from "./core/env";
 import { DEFAULT_SETTINGS, WorkCardsSettings } from "./defaults";
-import { convertedOpening, excerptTemplate, fenceAt, isExcerptFence, wrapExcerpt } from "./editor/fences";
+import { CARD_TEMPLATES, convertedOpening, excerptTemplate, fenceAt, isExcerptFence, schemaFromFence, schemaTemplate, wrapExcerpt } from "./editor/fences";
 import { WorkCardsSettingTab } from "./settings";
 
 const HOVER_SOURCE = "axlc-work-cards";
@@ -15,6 +15,12 @@ const ICON_FALLBACK: Record<string, string> = {
 	"scroll-text": "scroll",
 	"sticky-note": "file-text",
 	"message-square": "message-circle",
+	"help-circle": "circle-help",
+	"check-circle": "circle-check",
+	"x-circle": "circle-x",
+	"git-branch": "git-fork",
+	"list-ordered": "list",
+	"layout-template": "layout",
 };
 
 export default class WorkCardsPlugin extends Plugin {
@@ -48,6 +54,37 @@ export default class WorkCardsPlugin extends Plugin {
 				return ok;
 			},
 		});
+
+		this.addCommand({
+			id: "insert-schema",
+			name: "Schema-Karte einfügen",
+			icon: "brackets",
+			editorCallback: (editor) => {
+				const sel = editor.somethingSelected() ? editor.getSelection() : "";
+				const t = schemaTemplate(sel);
+				if (sel) {
+					const from = editor.getCursor("from");
+					editor.replaceSelection(t.text);
+					editor.setCursor({ line: from.line + t.cursorLine, ch: editor.getLine(from.line + t.cursorLine)?.length ?? 0 });
+				} else this.insertBlock(editor, t);
+			},
+		});
+		this.addCommand({
+			id: "convert-schema",
+			name: "Codeblock unter dem Cursor in Schema-Karte umwandeln",
+			icon: "brackets",
+			editorCheckCallback: (checking, editor) => {
+				const lines = editor.getValue().split("\n");
+				const f = fenceAt(lines, editor.getCursor().line);
+				const ok = !!f && f.info.split(/\s+/)[0].toLowerCase() !== "schema";
+				if (ok && !checking && f) {
+					editor.replaceRange(schemaFromFence(lines, f).join("\n"), { line: f.start, ch: 0 }, { line: f.end, ch: lines[f.end].length });
+				}
+				return ok;
+			},
+		});
+		this.addCommand({ id: "insert-rule", name: "Regel-Karte einfügen", icon: "gavel", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.regel) });
+		this.addCommand({ id: "insert-colors", name: "Farben-Karte einfügen", icon: "palette", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.farben) });
 
 		this.registerEvent(
 			this.app.workspace.on("editor-menu", (menu: Menu, editor: Editor) => {
@@ -89,6 +126,17 @@ export default class WorkCardsPlugin extends Plugin {
 			editor.replaceRange(t.text, { line: cur.line, ch: 0 }, { line: cur.line, ch: line.length });
 			editor.setCursor({ line: cur.line + t.cursorLine, ch: 0 });
 		}
+	}
+
+	/** Inserts a block at the cursor (on a new line if the current one has text) and moves the cursor into it. */
+	private insertBlock(editor: Editor, t: { text: string; cursorLine: number }) {
+		const cur = editor.getCursor();
+		const line = editor.getLine(cur.line);
+		const at = line.trim() ? cur.line + 1 : cur.line;
+		if (line.trim()) editor.replaceRange(`\n${t.text}`, { line: cur.line, ch: line.length });
+		else editor.replaceRange(t.text, { line: cur.line, ch: 0 }, { line: cur.line, ch: line.length });
+		const target = at + t.cursorLine;
+		editor.setCursor({ line: target, ch: editor.getLine(target)?.length ?? 0 });
 	}
 
 	private convertableFence(editor: Editor) {
