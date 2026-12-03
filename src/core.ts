@@ -17,3 +17,4 @@ export { parsePage, parseMargins, diff as pageDiff } from "./cards/page/model";
 export { parseType, compareLevels, otherSize } from "./cards/type/model";
 export { parseSize, parseFormat, PT_MM } from "./core/units";
 export { fontStack } from "./core/fonts";
+export { parseNav, parseItemText, sortSets, setForPath, isNavPath, navFolder, walkItems } from "./nav/model";

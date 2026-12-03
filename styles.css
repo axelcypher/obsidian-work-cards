@@ -2551,3 +2551,53 @@
 		box-shadow: inset 3px 0 0 var(--color-orange);
 	}
 }
+
+/* ── Doku-Navigation (src/nav, shared module; Homelab Views has the same rules as hv-nav-…) ── */
+.wc-nav-view { padding: 0 !important; overflow: hidden !important; display: flex; flex-direction: column; }
+.wc-nav { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.wc-nav-head { padding: var(--size-4-2) var(--size-4-2) var(--size-2-3); display: flex; flex-direction: column; gap: var(--size-2-3); }
+.wc-nav-bar { display: flex; align-items: center; gap: var(--size-2-2); min-width: 0; }
+.wc-nav-set { display: flex; align-items: center; gap: var(--size-2-3); flex: 1 1 auto; min-width: 0; }
+.wc-nav-set-icon { display: flex; color: var(--icon-color); flex: 0 0 auto; --icon-size: var(--icon-s); }
+.wc-nav-select { flex: 1 1 auto; min-width: 0; max-width: 100%; font-weight: var(--font-semibold); }
+.wc-nav-title { font-weight: var(--font-semibold); font-size: var(--font-ui-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-inline-start: var(--size-2-2); }
+.wc-nav-tools { display: flex; gap: 0; flex: 0 0 auto; }
+.wc-nav-tool { padding: var(--size-2-2); }
+.wc-nav-search { margin: 0; width: 100%; }
+.wc-nav-search input { width: 100%; }
+
+.wc-nav-issues { margin: 0 var(--size-4-2) var(--size-2-3); padding: var(--size-2-2) var(--size-4-2); border-radius: var(--radius-s); background: rgba(var(--color-orange-rgb), 0.1); color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.wc-nav-issues summary { cursor: var(--cursor); display: flex; align-items: center; gap: var(--size-2-3); color: var(--color-orange); list-style: none; }
+.wc-nav-issues summary::-webkit-details-marker { display: none; }
+.wc-nav-issues-icon { display: flex; --icon-size: var(--icon-xs); }
+.wc-nav-issue { display: flex; gap: var(--size-2-3); padding: 2px 0; cursor: var(--cursor); }
+.wc-nav-issue:hover { color: var(--text-normal); }
+.wc-nav-issue-line { flex: 0 0 auto; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+
+.wc-nav-tree { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--size-2-2) var(--size-4-2) var(--size-4-8); }
+.wc-nav-section + .wc-nav-section { margin-top: var(--size-4-3); }
+.wc-nav-section-title {
+	display: flex; align-items: center; gap: var(--size-2-2);
+	padding: var(--size-2-2) var(--size-2-2) var(--size-2-2) 0; margin-bottom: var(--size-2-1);
+	font-size: var(--font-ui-smaller); font-weight: var(--font-semibold); letter-spacing: 0.04em; text-transform: uppercase;
+	color: var(--text-faint); cursor: var(--cursor); user-select: none;
+}
+.wc-nav-section-title:hover { color: var(--text-muted); }
+.wc-nav-section-caret { display: flex; width: var(--size-4-4); justify-content: center; opacity: 0; transition: opacity 0.1s; --icon-size: 10px; }
+.wc-nav-section-title:hover .wc-nav-section-caret, .wc-nav-section.is-collapsed .wc-nav-section-caret { opacity: 1; }
+.wc-nav-section-caret svg { transition: transform 0.1s; }
+.wc-nav-section-caret.is-collapsed svg { transform: rotate(-90deg); }
+.wc-nav-tree .tree-item-self { width: auto; }
+.wc-nav-tree .tree-item-self .tree-item-inner { white-space: normal; overflow-wrap: anywhere; }
+.wc-nav-row.wc-nav-group:not(.mod-collapsible) { cursor: default; color: var(--text-muted); }
+.wc-nav-row.wc-nav-group:not(.mod-collapsible):hover { background: none; }
+.wc-nav-row.is-unresolved .tree-item-inner { color: var(--text-faint); text-decoration: underline dotted var(--color-orange); text-underline-offset: 3px; }
+.wc-nav-row.is-unresolved { cursor: default; }
+.wc-nav-flair { padding-inline-start: var(--size-2-3); }
+.wc-nav-missing, .wc-nav-external { display: flex; --icon-size: var(--icon-xs); }
+.wc-nav-missing { color: var(--color-orange); }
+.wc-nav-external { color: var(--text-faint); }
+.wc-nav-hit { background: rgba(var(--color-yellow-rgb), 0.35); border-radius: 2px; color: inherit; }
+.wc-nav-nohit, .wc-nav-empty, .wc-nav-notice { color: var(--text-muted); font-size: var(--font-ui-small); padding: var(--size-4-2) var(--size-4-3); }
+.wc-nav-empty p, .wc-nav-notice p { margin: 0 0 var(--size-4-2); }
+.is-mobile .wc-nav-tool { padding: var(--size-2-3); }
