@@ -8,6 +8,10 @@ import { parseRule } from "./rule/model";
 import { renderRule } from "./rule/render";
 import { parseColors } from "./colors/model";
 import { renderColors } from "./colors/render";
+import { parseTree } from "./tree/model";
+import { renderTree } from "./tree/render";
+import { parseTemplates } from "./templates/model";
+import { renderTemplates } from "./templates/render";
 
 /** One card type: the code block names it answers to and how it renders. */
 export interface CardType {
@@ -56,5 +60,23 @@ export const colorsCard: CardType = {
 	},
 };
 
+export const treeCard: CardType = {
+	id: "tree",
+	name: "Ordner",
+	blocks: ["ordner", "tree"],
+	render(source, container, env, state, settings) {
+		renderTree(container, parseTree(source, { copy: settings.copyButton }), env, state);
+	},
+};
+
+export const templatesCard: CardType = {
+	id: "templates",
+	name: "Vorlagen",
+	blocks: ["vorlagen", "templates"],
+	render(source, container, env, state) {
+		renderTemplates(container, parseTemplates(source), env, state);
+	},
+};
+
 /** All cards of the plugin. New cards are added here. */
-export const CARDS: CardType[] = [excerptCard, schemaCard, ruleCard, colorsCard];
+export const CARDS: CardType[] = [excerptCard, schemaCard, ruleCard, colorsCard, treeCard, templatesCard];

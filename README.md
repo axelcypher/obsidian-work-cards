@@ -13,6 +13,8 @@ All UI text is German.
 | [Schema](#schema) | `schema` / `naming` | naming schemes such as `<PRJCODE> [BAUA] <PLANNR> <DATUM> <PLANNAME>`: fields, legend, coloured examples |
 | [Regel](#regel) | `regel` / `rule` | one decision of a style guide with status, date, source, open points, right/wrong pair |
 | [Farben](#farben) | `farben` / `colors` | colour swatches with name, hex/RGB value, usage, contrast |
+| [Ordner](#ordner) | `ordner` / `tree` | folder trees with comments, required/optional entries, right/wrong trees side by side |
+| [Vorlagen](#vorlagen) | `vorlagen` / `templates` | office templates as tiles or table: program, status light, app, storage place, successor |
 
 Existing code blocks are never changed automatically; commands turn one into a card on request.
 All cards share the same rules for options (see [When are lines options?](#when-are-lines-options)).
@@ -244,6 +246,95 @@ One line per colour: `Wert | Name | Verwendung` (only the value is required). Va
 | `kopieren` | `copy` | copy button for all values as text |
 
 Command: **Farben-Karte einfügen**.
+
+## Ordner
+
+Draws a folder tree: folders open and close on click, files get a coloured type label, `_archiv`
+folders a muted archive icon, `<placeholders>` the colours of the schema card.
+
+````markdown
+```ordner
+titel: Planung
+wurzel: <KÜRZEL> <Kurzbeschreibung>\
+---
+Planung/
+  01 Grundlagenermittlung/
+    _archiv/
+    Bestand/        -- Fremdunterlagen, Aufmaß, Kataster als Eingangsdaten
+    pdf/ [opt]
+  <KÜRZEL> GRZ GFZ.xlsm [pflicht]
+  Wohnflächen.xlsx [alt]
+  …
+```
+````
+
+One line per entry, indentation (tab or two spaces) = level. Trees drawn with `├──`/`└──` and
+Markdown lists (also with 📁) are read as well.
+
+| Written | Meaning |
+|---|---|
+| `Name/` | folder (also without `/` if the name has no extension) |
+| `Name.ext` | file, label by extension (pdf, docx, xlsx, xlsm, pln, msg, dxf …) |
+| `-- Text` | comment (Markdown), grey after the name, below it on phones |
+| `[opt]` / `[pflicht]` / `[alt]` / `[link]` | only when needed (dashed) / always / old, do not use (struck through) / shortcut |
+| `…` | omission |
+
+Several trees side by side: separate them with a line `===`; each part may start with its own
+options (`status: falsch` / `---`), see the fixture `harness/fixtures/Beispiel-Ordner.md`.
+
+| Option | English | Value |
+|---|---|---|
+| `titel` | `title` | head; in a part: caption of that tree |
+| `wurzel` | `root` | path the tree hangs from, small above it |
+| `status` | `status` | `gültig`, `richtig` (green ✓), `falsch` (red ✗, “nicht zulässig”), `veraltet`, `entwurf` |
+| `abschliessend` | `closed` | `ja`: “weitere Ordner auf dieser Ebene nicht zulässig” under the first level |
+| `spalten` | `columns` | `2` or `3`: long lists of sibling folders break into columns |
+| `einklappen` | `collapse` | collapse folders from this level on |
+| `quelle`, `hinweis`, `seit` | `source`, `hint`, `since` | footer |
+| `farbe`, `kopieren` | `color`, `copy` | `kopieren` copies all paths as text |
+
+Commands: **Ordner-Karte einfügen**, **Codeblock bzw. Liste unter dem Cursor in Ordner-Karte
+umwandeln** (renames a code block, wraps a list).
+
+## Vorlagen
+
+Office templates as tiles: program symbol (from the extension, “mit Makros” for `…m`), prefix
+`VOR` / `TPL` / `akh.` as badge, status light, Arkly app, storage place, predecessor/successor.
+A `details` wikilink makes the whole tile clickable.
+
+````markdown
+```vorlagen
+titel: Vorlagenbestand 26-11
+---
+VOR 26-11 Zeiterfassung.xltm
+inhalt: Stundenliste, füllt Projektdaten aus `.oap`
+status: weit
+details: [[Vorlagen/Vorlagenbestand 26-11#4.2 Zeiterfassung]]
+ersetzt: akh. Zeiterfassung.xltx
+
+TPL 26-11 GRZGFZGeschosse.xlsm
+inhalt: Maß der baulichen Nutzung
+app: TERRIO
+status: anfang
+hinweis: Blätter GFZ und Vollgeschosse fehlen
+```
+````
+
+One section per template, separated by a blank line; first line = file name, then `field: value`:
+`inhalt`, `programm` (overrides the program from the extension), `app`, `status` (`fertig`,
+`weit`, `teilweise`, `anfang`, `alt`), `ablage`, `ersetzt`, `ersetzt_durch`, `hinweis`, `details`.
+
+| Option | English | Value |
+|---|---|---|
+| `titel` | `title` | head |
+| `spalten` | `columns` | `auto` (default) or a number |
+| `ansicht` | `view` | `kacheln` (default) or `tabelle` |
+| `gruppieren` | `group` | `status`, `programm` or `app`: sub headings |
+| `filter` | `filter` | filter bar for more than six templates (default `ja`) |
+| `quelle`, `hinweis`, `seit` | `source`, `hint`, `since` | footer |
+| `farbe` | `color` | as for excerpts |
+
+Command: **Vorlagen-Karte einfügen**.
 
 ## Installation
 

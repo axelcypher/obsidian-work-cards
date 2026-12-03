@@ -3,7 +3,7 @@ import { CARDS, CardType } from "./cards";
 import { clear, el } from "./core/dom";
 import type { CardState, RenderEnv } from "./core/env";
 import { DEFAULT_SETTINGS, WorkCardsSettings } from "./defaults";
-import { CARD_TEMPLATES, convertedOpening, excerptTemplate, fenceAt, isExcerptFence, schemaFromFence, schemaTemplate, wrapExcerpt } from "./editor/fences";
+import { CARD_TEMPLATES, convertedOpening, excerptTemplate, fenceAt, isExcerptFence, listAt, schemaFromFence, schemaTemplate, treeFromList, wrapExcerpt } from "./editor/fences";
 import { WorkCardsSettingTab } from "./settings";
 
 const HOVER_SOURCE = "axlc-work-cards";
@@ -85,6 +85,26 @@ export default class WorkCardsPlugin extends Plugin {
 		});
 		this.addCommand({ id: "insert-rule", name: "Regel-Karte einfügen", icon: "gavel", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.regel) });
 		this.addCommand({ id: "insert-colors", name: "Farben-Karte einfügen", icon: "palette", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.farben) });
+		this.addCommand({ id: "insert-tree", name: "Ordner-Karte einfügen", icon: "folder-tree", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.ordner) });
+		this.addCommand({
+			id: "convert-tree",
+			name: "Codeblock bzw. Liste unter dem Cursor in Ordner-Karte umwandeln",
+			icon: "folder-tree",
+			editorCheckCallback: (checking, editor) => {
+				const lines = editor.getValue().split("\n");
+				const at = editor.getCursor().line;
+				const f = fenceAt(lines, at);
+				const lang = f?.info.split(/\s+/)[0].toLowerCase();
+				const list = f ? null : listAt(lines, at);
+				const ok = (!!f && lang !== "ordner" && lang !== "tree") || !!list;
+				if (ok && !checking) {
+					if (f) editor.replaceRange(`${f.indent}${f.marker}ordner`, { line: f.start, ch: 0 }, { line: f.start, ch: lines[f.start].length });
+					else if (list) editor.replaceRange(treeFromList(lines, list).join("\n"), { line: list.start, ch: 0 }, { line: list.end, ch: lines[list.end].length });
+				}
+				return ok;
+			},
+		});
+		this.addCommand({ id: "insert-templates", name: "Vorlagen-Karte einfügen", icon: "layout-template", editorCallback: (editor) => this.insertBlock(editor, CARD_TEMPLATES.vorlagen) });
 
 		this.registerEvent(
 			this.app.workspace.on("editor-menu", (menu: Menu, editor: Editor) => {
