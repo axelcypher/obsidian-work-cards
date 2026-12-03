@@ -78,6 +78,8 @@ export const TYPE_OPTIONS: OptionSpec = {
 	hint: ["hinweis", "hint", "note"],
 	since: ["seit", "since"],
 	color: ["farbe", "color", "colour"],
+	/** Accepted for readability: two parts (`===`) are always compared. */
+	compare: ["vergleich", "compare"],
 };
 const PART_SPEC: OptionSpec = { title: TYPE_OPTIONS.title, font: TYPE_OPTIONS.font };
 export const TYPE_STATUS: StatusId[] = ["gueltig", "entwurf", "gemessen"];

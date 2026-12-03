@@ -247,6 +247,7 @@ test("page: problems for missing measures and unknown lines", () => {
 test("page: two variants compared with tolerance", () => {
 	const x = parsePage(`einheit: cm
 toleranz: 1 mm
+vergleich: ja
 ---
 titel: Word
 ---
@@ -298,7 +299,7 @@ Fließtext | 11 | kursiv grau |
 test("type: problems and comparison of two variants", () => {
 	const bad = parseType("massstab: 100\n---\nFehler | groß | |\nX | 2 mm | dick | y");
 	assert.equal(bad.problems.length, 3);
-	const x = parseType("titel: Word ↔ Excel\n---\ntitel: Word\n---\nBauvorhaben | 11 pt | fett |\nStand | 10 pt | |\nFußzeile | 8 pt | |\n===\ntitel: Excel\n---\nBauvorhaben | 12 pt | fett |\nStand | 10 pt | |\nFußzeile | 10 pt | grau |\nLeistungsphase | 11 pt | fett |");
+	const x = parseType("titel: Word ↔ Excel\nvergleich: ja\n---\ntitel: Word\n---\nBauvorhaben | 11 pt | fett |\nStand | 10 pt | |\nFußzeile | 8 pt | |\n===\ntitel: Excel\n---\nBauvorhaben | 12 pt | fett |\nStand | 10 pt | |\nFußzeile | 10 pt | grau |\nLeistungsphase | 11 pt | fett |");
 	assert.deepEqual(x.problems, []);
 	assert.deepEqual(x.rows.map((r) => [r.use, r.over]), [["Bauvorhaben", true], ["Stand", false], ["Fußzeile", true], ["Leistungsphase", true]]);
 	near(x.rows[0].dsize / PT_MM, 1);
