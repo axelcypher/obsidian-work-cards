@@ -487,6 +487,50 @@ per level side by side, levels with a different size or style marked orange with
 
 Command: **Schrift-Karte einfügen**.
 
+## Doku-Navigation
+
+A side panel like the navigation of an online documentation, instead of the file explorer. Every
+note named `_nav.md` in the vault is one **set**; the switcher at the top picks one. The folder that
+holds a `_nav.md` is the set's folder, so the navigation lives next to its docs and moves with them
+(for example `akh Gestaltungshandbuch/_nav.md`). Folders `_privat`/`_private` are never read.
+
+```markdown
+---
+titel: Gestaltungshandbuch   # name in the switcher; else the first H1, else the folder name
+symbol: book-open            # Lucide icon (optional)
+reihenfolge: 1               # position in the switcher (lower first)
+---
+# Gestaltungshandbuch
+
+Paragraphs are notes for whoever edits the file; the panel ignores them.
+
+- [[README|Einstieg]]
+
+## Büro und Organisation
+- [[01 Büro und Organisation|Übersicht]]
+  - [[Zentrale Ablageorte]]
+  - [[E-Mail-Ablage]] – wohin welche Mail gehört
+```
+
+- Headings (from `##`) are sections, the first `#` heading names the file. A line `---` starts a
+  section without a title. `title`, `icon`, `order` work as well.
+- List items make the tree by indentation; an item with a wikilink or Markdown link opens it, text
+  after ` – ` becomes the tooltip, items without a link are groups. `[[Note#Heading]]` opens the heading.
+- Links resolve like any link from the `_nav.md`. Links without a note are marked (“Links ohne Notiz”
+  with the line number; a click opens the `_nav.md`).
+- Click opens (Ctrl/Cmd or middle click: new tab), hover previews, right click shows the file menu. The
+  open note is highlighted and its branch opened; with “Set folgt der Notiz” the panel switches to the
+  set of the note's folder. Filter field, open/close all, edit the `_nav.md`.
+- Ribbon icon and command “Doku-Navigation öffnen”; on the first start the panel opens once in the left
+  sidebar. Settings: **Doku-Navigation zeigen** (on), **Set folgt der Notiz** (on).
+
+**Shared with Homelab Views.** The module `src/nav/` is the same in
+[obsidian-homelab-views](https://github.com/axelcypher/obsidian-homelab-views) (more details in its
+README); change it in one repo and copy it to the other. Each plugin has its own view type, commands,
+CSS prefix (`wc-nav-`, `hv-nav-`) and setting, so both can be installed in one vault. With both active
+and the navigation switched on in Homelab Views, only Homelab Views shows it; Work Cards hides its ribbon
+icon and commands and shows a hint in its panel. Switch it off there to use the panel of Work Cards.
+
 ## Installation
 
 Through the [Revamp Manager](https://github.com/axelcypher/obsidian-revamp-manager): the repo is public

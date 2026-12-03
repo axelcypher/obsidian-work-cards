@@ -54,5 +54,29 @@ export class WorkCardsSettingTab extends PluginSettingTab {
 						await this.plugin.saveSettings();
 					}),
 			);
+
+		new Setting(containerEl).setName("Doku-Navigation").setHeading();
+
+		new Setting(containerEl)
+			.setName("Doku-Navigation zeigen")
+			.setDesc(
+				"Seitenleiste mit dem Baum aus jeder _nav.md im Vault (je Datei ein Set). Ist auch Homelab Views mit eingeschalteter Navigation aktiv, zeigt nur Homelab Views sie.",
+			)
+			.addToggle((t) =>
+				t.setValue(s.docNav).onChange(async (v) => {
+					s.docNav = v;
+					await this.plugin.saveSettings();
+				}),
+			);
+
+		new Setting(containerEl)
+			.setName("Set folgt der Notiz")
+			.setDesc("Öffnest du eine Notiz, die im gewählten Set nicht vorkommt, wechselt die Navigation zum Set ihres Ordners (nächste _nav.md darüber).")
+			.addToggle((t) =>
+				t.setValue(s.docNavFollow).onChange(async (v) => {
+					s.docNavFollow = v;
+					await this.plugin.saveSettings();
+				}),
+			);
 	}
 }

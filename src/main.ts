@@ -5,6 +5,7 @@ import type { CardState, RenderEnv } from "./core/env";
 import { DEFAULT_SETTINGS, WorkCardsSettings } from "./defaults";
 import { CARD_TEMPLATES, convertedOpening, excerptTemplate, fenceAt, isExcerptFence, listAt, schemaFromFence, schemaTemplate, treeFromList, wrapExcerpt } from "./editor/fences";
 import { WorkCardsSettingTab } from "./settings";
+import { DocNav } from "./nav/view";
 
 const HOVER_SOURCE = "axlc-work-cards";
 
@@ -27,9 +28,29 @@ const ICON_FALLBACK: Record<string, string> = {
 export default class WorkCardsPlugin extends Plugin {
 	settings!: WorkCardsSettings;
 	private blocks = new Set<CardBlock>();
+	docNav!: DocNav;
 
 	async onload() {
 		await this.loadSettings();
+		this.docNav = new DocNav(this, {
+			viewType: "axlc-work-cards-doc-nav",
+			prefix: "wc",
+			hoverSource: HOVER_SOURCE,
+			enabled: () => this.settings.docNav,
+			follow: () => this.settings.docNavFollow,
+			isPrivate: (path) => path.split("/").some((seg) => seg === "_privat" || seg === "_private"),
+			placed: () => this.settings.docNavPlaced,
+			markPlaced: async () => {
+				this.settings.docNavPlaced = true;
+				await this.saveData(this.settings);
+			},
+			openSettings: () => {
+				const setting = (this.app as unknown as { setting?: { open(): void; openTabById(id: string): void } }).setting;
+				setting?.open();
+				setting?.openTabById(this.manifest.id);
+			},
+		});
+		this.docNav.load();
 		this.addSettingTab(new WorkCardsSettingTab(this.app, this));
 		this.registerHoverLinkSource(HOVER_SOURCE, { display: "Work Cards", defaultMod: true });
 
@@ -120,6 +141,15 @@ export default class WorkCardsPlugin extends Plugin {
 		);
 	}
 
+	onunload() {
+		this.docNav.unload();
+	}
+
+	/** Doku-Navigation: true when this plugin shows it (read by other plugins with the module, see src/nav/view.ts). */
+	docNavActive(): boolean {
+		return this.docNav?.active() ?? false;
+	}
+
 	async loadSettings() {
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
 	}
@@ -127,6 +157,7 @@ export default class WorkCardsPlugin extends Plugin {
 	async saveSettings() {
 		await this.saveData(this.settings);
 		for (const b of this.blocks) b.render();
+		this.docNav.settingsChanged();
 	}
 
 	track(block: CardBlock, on: boolean) {
