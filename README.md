@@ -569,6 +569,6 @@ Layout:
 and tests under `test/`. Class prefix `wc-`.
 
 **Release:** raise the version in `manifest.json` (and `package.json`, `versions.json`). On `main`,
-`auto-release.yml` tags the version and runs the shared `release.yml`, which builds and publishes
-`main.js`, `manifest.json` and `styles.css`. `release.yml` comes from `obsidian-plugins/_shared`;
-change it there, not here.
+`.github/workflows/ci.yml` tags the version and publishes `main.js`, `manifest.json` and `styles.css`.
+The workflow comes from [ci-workflows](https://github.com/axelcypher/ci-workflows) (`obsidian-plugin.yml`,
+`release-on-main`); change it there, not here.
