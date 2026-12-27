@@ -513,7 +513,7 @@ Paragraphs are notes for whoever edits the file; the panel ignores them.
 ```
 
 - Headings (from `##`) are sections, the first `#` heading names the file. A line `---` starts a
-  section without a title. `title`, `icon`, `order` work as well.
+  section without a title. `title`, `icon`, `order`, `readonly` work as well.
 - List items make the tree by indentation; an item with a wikilink or Markdown link opens it, text
   after ` – ` becomes the tooltip, items without a link are groups. `[[Note#Heading]]` opens the heading.
 - Links resolve like any link from the `_nav.md`. Links without a note are marked (“Links ohne Notiz”
@@ -524,6 +524,14 @@ Paragraphs are notes for whoever edits the file; the panel ignores them.
 - One tab per set: every `_nav.md` gets its own panel in the left sidebar, with its `title` and `icon`.
   A tab you close stays closed; ribbon icon and command “Doku-Navigation öffnen” bring it back. On the
   first start the tabs open once. Settings: **Doku-Navigation zeigen** (on), **Set folgt der Notiz** (on).
+
+**Read-only sets.** `readonly: true` (or `nur-lesen: true`) in the frontmatter of a `_nav.md` keeps the
+notes of its folder in reading view, also on mobile and however they are opened (link, search, history,
+new tab). The edit button is hidden and the command to switch the mode does nothing. The next note in the
+same tab gets back the mode the tab had before. The `_nav.md` itself stays editable, a folder with its own
+`_nav.md` follows that one, and the setting only works while the plugin shows the navigation. Notes
+outside the folder stay as they are, even if the set links to them. What Obsidian's reading view lets you
+change (checkboxes, properties, the title) and the editor of canvas cards are not blocked.
 
 **Shared with Homelab Views.** The module `src/nav/` is the same in
 [obsidian-homelab-views](https://github.com/axelcypher/obsidian-homelab-views) (more details in its
