@@ -134,6 +134,9 @@ class Workspace extends Events {
 		this.active = this.app.vault.getAbstractFileByPath(path);
 		this.trigger("file-open", this.active);
 	}
+	iterateAllLeaves(run) {
+		this.leaves.forEach(run);
+	}
 	getLeavesOfType(type) {
 		return this.leaves.filter((l) => l.type === type);
 	}
